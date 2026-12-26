@@ -231,6 +231,16 @@ test('should replace Date with RegExp', function (t) {
   t.end()
 })
 
+test('should replace objects with dates and regular expressions', function (t) {
+  const date = new Date()
+  const regexp = /abc/g
+
+  t.equal(deepmerge({ key: { a: 1 } }, { key: date }).key, date)
+  t.equal(deepmerge({ key: { a: 1 } }, { key: regexp }).key, regexp)
+  t.equal(deepmerge({ a: 1 }, date), date)
+  t.end()
+})
+
 test('should replace dates with arrays', function (t) {
   const target = { key1: new Date() }
 
