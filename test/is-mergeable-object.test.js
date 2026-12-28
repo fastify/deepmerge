@@ -41,6 +41,16 @@ test('custom isMergeableObject', { skip: typeof FormData === 'undefined' }, func
   t.end()
 })
 
+test('custom isMergeableObject applies to the source when the target is mergeable', function (t) {
+  const merge = deepmerge({
+    isMergeableObject: (value) => deepmerge.isMergeableObject(value) && !(value instanceof Map)
+  })
+  const map = new Map([['a', 1]])
+
+  t.equal(merge({ key: { b: 1 } }, { key: map }).key, map)
+  t.end()
+})
+
 test('isMergeableObject is not mutable /1', function (t) {
   t.plan(1)
   try {

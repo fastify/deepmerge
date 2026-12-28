@@ -145,7 +145,7 @@ function deepmergeConstructor (options) {
 
     if (isPrimitive(source)) {
       return source
-    } else if (!isMergeableObject(target)) {
+    } else if (!isMergeableObject(target) || !isMergeableObject(source)) {
       return clone(source)
     } else if (sourceIsArray && targetIsArray) {
       return mergeArray(target, source)
